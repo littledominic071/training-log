@@ -1,0 +1,17 @@
+services:
+  trainlog:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - trainlog-data:/data
+    environment:
+      PUID: "99"          # user/group the app runs as (Unraid: 99/100)
+      PGID: "100"
+      ALLOW_REGISTRATION: "true"   # set to "false" once everyone has signed up
+      INVITE_CODE: ""              # optional: require this code to create an account
+      COOKIE_SECURE: "false"       # "true" when served over HTTPS
+      TRUST_PROXY: "false"         # "true" only behind a reverse proxy you control
+volumes:
+  trainlog-data:
