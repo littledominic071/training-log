@@ -1,20 +1,19 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>trainlog-social</Name>
-  <!-- Built locally on Unraid: trainlog-social:latest.  If you push to a registry, use e.g. ghcr.io/YOURUSER/trainlog-social:latest -->
-  <Repository>trainlog-social:latest</Repository>
-  <Registry>https://github.com/YOURUSER/trainlog-social</Registry>
+  <Repository>ghcr.io/littledominic071/trainlog-social:latest</Repository>
+  <Registry>https://github.com/littledominic071/training-log</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/YOURUSER/trainlog-social/issues</Support>
-  <Project>https://github.com/YOURUSER/trainlog-social</Project>
+  <Support>https://github.com/littledominic071/training-log/issues</Support>
+  <Project>https://github.com/littledominic071/training-log</Project>
   <Overview>Self-hosted workout tracker with accounts and a Strava-style social layer: private or public profiles, follow requests, feed, kudos, comments, photos and direct messages. Per-user training log with GPX/TCX import, personal records, circuits and templates. The first account created becomes the admin.</Overview>
   <Category>Tools: Other:</Category>
   <WebUI>http://[IP]:[PORT:3000]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/YOURUSER/trainlog-social/main/unraid/trainlog-social.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/YOURUSER/trainlog-social/main/unraid/icon.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/littledominic071/training-log/main/trainlog-social.xml</TemplateURL>
+  <Icon/>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
