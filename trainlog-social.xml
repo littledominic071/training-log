@@ -1,20 +1,21 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>trainlog-social</Name>
-  <Repository>ghcr.io/littledominic071/trainlog-social:latest</Repository>
-  <Registry>https://github.com/littledominic071/training-log</Registry>
+  <!-- Built locally on Unraid: trainlog-social:latest.  If you push to a registry, use e.g. ghcr.io/YOURUSER/trainlog-social:latest -->
+  <Repository>trainlog-social:latest</Repository>
+  <Registry>https://github.com/YOURUSER/trainlog-social</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/littledominic071/training-log/issues</Support>
-  <Project>https://github.com/littledominic071/training-log</Project>
+  <Support>https://github.com/YOURUSER/trainlog-social/issues</Support>
+  <Project>https://github.com/YOURUSER/trainlog-social</Project>
   <Overview>Self-hosted workout tracker with accounts and a Strava-style social layer: private or public profiles, follow requests, feed, kudos, comments, photos and direct messages. Per-user training log with GPX/TCX import, personal records, circuits and templates. The first account created becomes the admin.</Overview>
   <Category>Tools: Other:</Category>
   <WebUI>http://[IP]:[PORT:3000]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/littledominic071/training-log/main/trainlog-social.xml</TemplateURL>
-  <Icon/>
-  <ExtraParams/>
+  <TemplateURL>https://raw.githubusercontent.com/YOURUSER/trainlog-social/main/unraid/trainlog-social.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/YOURUSER/trainlog-social/main/unraid/icon.png</Icon>
+  <ExtraParams>--security-opt no-new-privileges:true --cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --read-only --tmpfs /tmp --pids-limit 200 --memory 512m</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled/>
@@ -27,6 +28,10 @@
   <Config Name="Invite code" Target="INVITE_CODE" Default="" Mode="" Description="Optional. If set, new accounts must enter this code." Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="Secure cookies (HTTPS)" Target="COOKIE_SECURE" Default="false" Mode="" Description="Set to true when you reach it through HTTPS (reverse proxy / SWAG / Cloudflare Tunnel)." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Trust proxy headers" Target="TRUST_PROXY" Default="false" Mode="" Description="Set to true only when behind a reverse proxy you control, so login rate limiting sees real client IPs." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Admin usernames" Target="ADMIN_USERS" Default="" Mode="" Description="Comma-separated usernames that get admin rights. STRONGLY recommended: otherwise the first account created becomes admin." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Allowed hostnames" Target="ALLOWED_HOSTS" Default="" Mode="" Description="Optional, comma-separated, e.g. trainlog.example.com. Requests for other Host names are rejected." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Storage quota per user (MB)" Target="QUOTA_MB" Default="200" Mode="" Description="Maximum data plus photos per account" Type="Variable" Display="advanced" Required="false" Mask="false">200</Config>
+  <Config Name="Proxy hops" Target="TRUST_PROXY_HOPS" Default="1" Mode="" Description="Number of reverse proxies in front (only used when Trust proxy headers is true)" Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the app runs as (Unraid: 99 = nobody)" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the app runs as (Unraid: 100 = users)" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
 </Container>
