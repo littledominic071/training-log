@@ -37,8 +37,8 @@ Then Docker tab → **Add Container** → choose **trainlog-social** from the Te
 ## Features
 - **Accounts and security:** scrypt passwords, hashed session tokens, two-factor (TOTP with recovery codes), change password, per-device sign-out, login lockouts and rate limits, CSP with nonces, strict input validation, audit log. Details in SECURITY.md.
 - **Private tracker per user:** categories, exercise library, circuits and templates, GPX/TCX import with charts, personal records, units, search.
-- **Social:** public or private accounts with follow requests, feed (Friends and Discover) with load-more, kudos, comments, notifications bell, 7-day leaderboard, profiles, blocking, reporting, direct messages, photos on posts and avatars.
-- **Sharing:** new workouts are shared automatically with your followers by default (Profile > Settings). Notes and raw GPS/heart-rate are never shared and route outlines are trimmed at both ends.
+- **Social:** public or private accounts with follow requests, a friends feed (tap any post to open it) with load-more, kudos, comments, a notifications bell, a 7-day leaderboard, profiles, blocking, reporting, direct messages and photos.
+- **Visibility per workout:** every workout and circuit is Private, Followers or Public (choose when logging or editing; the default is set in Profile > Settings). Followers and Public workouts appear in your friends' feeds; switching back to Private removes the post. Photos attached to a workout show in its view and in the feed. Notes and raw GPS/heart-rate are never shared and route outlines are trimmed at both ends.
 - **Admin (Profile > Admin):** reports queue, user list (reset password, disable, delete, reset 2FA), registration switch, security log.
 - **Your data:** download everything as JSON, or delete your account, from Settings.
 - **Operations:** daily SQLite backups (7 kept) in `/data/backups`, health check at `/healthz`, installable as a home-screen app.
